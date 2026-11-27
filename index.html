@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SECOP II · Consulta rápida</title>
+  <meta name="description" content="Consulta rápida de procesos SECOP II">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SECOP II">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="app-titlebar" content="overlay">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ios.css">
+</head>
+<body>
+  <div class="bar-fade"></div>
+  <header class="top">
+    <div class="brand">
+      <img class="logo-img" src="icons/icon.svg" alt="">
+      <h1>SECOP II</h1>
+    </div>
+    <button class="btn" type="button" id="btn-settings" aria-label="Filtros" title="Filtros">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M16 7h4M4 17h2M10 17h10"/><circle cx="14" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="label">Filtros</span>
+    </button>
+    <button class="btn" type="button" id="btnRefrescar" aria-label="Refrescar" title="Refrescar (ignora la caché)">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span class="label">Refrescar</span>
+    </button>
+    <button class="btn" type="button" id="btnCsv" aria-label="Descargar CSV" title="Descargar CSV" hidden>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span class="label">CSV</span>
+    </button>
+    <button class="btn solid" type="submit" form="filtros" aria-label="Consultar" title="Consultar">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg><span class="label">Consultar</span>
+    </button>
+    <div class="top-progress"><i id="progreso"></i></div>
+  </header>
+
+  <div class="layout">
+    <div class="backdrop" id="backdrop"></div>
+    <aside class="side" aria-label="Filtros">
+      <div class="side-head">
+        <h2>Filtros</h2>
+        <button class="btn small" type="button" id="btn-done">Listo</button>
+      </div>
+      <form id="filtros">
+        <label>Entidad
+          <input type="text" id="fEntidad" list="aliases" value="890102257" placeholder="NIT o nombre" enterkeyhint="search">
+          <datalist id="aliases">
+            <option value="890102257">Universidad del Atlántico</option>
+            <option value="uniatlantico">Universidad del Atlántico (alias)</option>
+          </datalist>
+        </label>
+        <label>Año
+          <select id="fAnio"><option value="">Todos</option></select>
+        </label>
+        <label>Texto en el objeto
+          <input type="text" id="fTexto" placeholder="mantenimiento" enterkeyhint="search">
+        </label>
+        <button type="submit" hidden></button>
+      </form>
+      <details class="url">
+        <summary>URL de la consulta</summary>
+        <code id="urlApi"></code>
+      </details>
+    </aside>
+
+    <main>
+      <section id="kpis" class="kpis"></section>
+      <section class="card resultados">
+        <div class="card-head">
+          <h2 id="titulo">Procesos</h2>
+          <span id="estado" class="estado" role="status" aria-live="polite"></span>
+          <input type="text" id="fBuscar" class="buscar" placeholder="Filtrar proveedor, NIT, objeto…" aria-label="Filtrar resultados">
+        </div>
+        <div class="scroll"><table id="lista"></table></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <details class="about">
+      <summary><b class="ver">SECOP II v<span id="version"></span></b><span class="desc">Procesos de contratación · COP</span></summary>
+      <div class="about-body">
+        <div class="update-row" id="update-row">
+          <span id="update-text" role="status" aria-live="polite">Actualización</span>
+          <button type="button" id="btn-update" aria-label="Buscar actualización" title="Buscar actualización">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
+          </button>
+        </div>
+        <ul>
+          <li><a href="https://www.datos.gov.co/d/p6dx-8zbt" target="_blank" rel="noopener">SECOP II · Procesos</a><span>datos.gov.co</span></li>
+          <li><a href="https://www.datos.gov.co/d/jbjy-vk9h" target="_blank" rel="noopener">SECOP II · Contratos</a><span>datos.gov.co</span></li>
+          <li><a href="LICENSE" target="_blank" rel="noopener">Esta app</a><span>MPL-2.0</span></li>
+          <li id="fila-instalar"><span>Instalar como app</span>
+            <button class="btn small" type="button" id="btnInstall" hidden>Instalar</button>
+            <span id="ayuda-instalar">Compartir → Pantalla de inicio</span>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </footer>
+
+  <script src="version.js"></script>
+  <script src="update.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
