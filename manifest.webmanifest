@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "SECOP II · Consulta rápida",
-  "short_name": "SECOP II",
-  "description": "Consulta rápida de procesos SECOP II (datos.gov.co)",
+  "name": "BuscaSECOP",
+  "short_name": "BuscaSECOP",
+  "description": "Busca procesos de contratación en SECOP II",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,4 +1,4 @@
-# SECOP II · Consulta rápida
+# BuscaSECOP
 
 Un buscador amigable para consultar los procesos de contratación publicados en los datos abiertos de SECOP II ([datos.gov.co](https://www.datos.gov.co)).
 
