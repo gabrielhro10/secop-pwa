@@ -1,6 +1,10 @@
 # SECOP II · Consulta rápida
 
-Consulta los procesos de SECOP II de una entidad (datos.gov.co), cruzados con sus contratos para ver proveedor y valor. Filtra, ordena y exporta a CSV.
+Un buscador amigable para consultar los procesos de contratación publicados en los datos abiertos de SECOP II ([datos.gov.co](https://www.datos.gov.co)).
+
+**[Abrir el buscador](https://gabrielhro10.github.io/secop-pwa/)**
+
+Busca por entidad (NIT o nombre), año o palabras del objeto, y revisa de cada proceso el proveedor adjudicado, el valor del contrato y su enlace en SECOP. Los resultados se pueden filtrar, ordenar y descargar en CSV.
 
 ## Instalar como app (PWA)
 
